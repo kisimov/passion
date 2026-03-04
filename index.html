@@ -1,0 +1,456 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/index.html b/index.html
+index 2055802ec7942624f75de2999873bad7c2d41873..114521345747856b06973c1ee39faf73ed8b6c86 100644
+--- a/index.html
++++ b/index.html
+@@ -1,711 +1,451 @@
+ <!DOCTYPE html>
+ <html lang="ru">
+ <head>
+
++  <meta charset="UTF-8" />
++  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++  <title>English Tutor Hub — сайт репетитора</title>
++  <link rel="preconnect" href="https://fonts.googleapis.com">
++  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
++  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
++  <link rel="stylesheet" href="style.css" />
+ </head>
+-<body class="bg-gray-50">
+
++<body>
++  <header class="site-header" id="top">
++    <div class="container nav-wrap">
++      <a class="logo" href="#top">English Tutor Hub</a>
++      <nav class="nav" aria-label="Главная навигация">
++        <a href="#schedule">Расписание</a>
++        <a href="#payments">Оплата</a>
++        <a href="#plans">Планы уроков</a>
++        <a href="#student">Личный кабинет</a>
++        <a href="#tasks">Задания</a>
++      </nav>
++      <a class="btn primary" href="#student">Войти</a>
+     </div>
++  </header>
+ 
+
++  <main>
++    <section class="hero">
++      <div class="container hero-grid">
++        <div>
++          <p class="eyebrow">Платформа для репетитора английского языка</p>
++          <h1>Удобный сайт для обучения, расписания, оплаты и домашних заданий</h1>
++          <p class="lead">Один интерфейс для преподавателя и ученика: запись на занятия, управление планом урока, личный кабинет, выполнение заданий онлайн и генерация материалов для офлайн-уроков.</p>
++          <div class="actions">
++            <a class="btn primary" href="#schedule">Записаться на урок</a>
++            <a class="btn ghost" href="#student">Открыть кабинет ученика</a>
++          </div>
+         </div>
++        <aside class="hero-card" aria-label="Краткая статистика">
++          <h2>Быстрый обзор</h2>
++          <ul>
++            <li><span>Форматы:</span> Онлайн + офлайн</li>
++            <li><span>Уровни:</span> A1–C1</li>
++            <li><span>Длительность:</span> 45 / 60 / 90 минут</li>
++            <li><span>Отчёты:</span> После каждого урока</li>
++          </ul>
++        </aside>
++      </div>
+     </section>
+ 
+
++    <section id="schedule" class="section">
++      <div class="container">
++        <h2>Расписание занятий</h2>
++        <p class="section-intro">Выберите удобное время и формат. Свободные слоты обновляются автоматически после бронирования.</p>
++        <div class="grid two">
++          <article class="panel">
++            <h3>Свободные слоты (текущая неделя)</h3>
++            <table>
++              <thead>
++                <tr><th>День</th><th>Время</th><th>Формат</th><th>Статус</th></tr>
++              </thead>
++              <tbody>
++                <tr><td>Понедельник</td><td>17:00–18:00</td><td>Онлайн (Zoom)</td><td><span class="tag free">Свободно</span></td></tr>
++                <tr><td>Среда</td><td>19:00–20:00</td><td>Офлайн</td><td><span class="tag busy">Занято</span></td></tr>
++                <tr><td>Пятница</td><td>16:30–17:30</td><td>Онлайн (Meet)</td><td><span class="tag free">Свободно</span></td></tr>
++                <tr><td>Суббота</td><td>11:00–12:00</td><td>Офлайн</td><td><span class="tag free">Свободно</span></td></tr>
++              </tbody>
++            </table>
++          </article>
+ 
+
++          <article class="panel">
++            <h3>Записаться на занятие</h3>
++            <form id="booking-form" class="stack">
++              <label>Имя ученика
++                <input type="text" name="name" required placeholder="Например, Анна" />
++              </label>
++              <label>Уровень
++                <select name="level" required>
++                  <option value="">Выберите уровень</option>
++                  <option>A1-A2</option>
++                  <option>B1-B2</option>
++                  <option>C1+</option>
++                </select>
++              </label>
++              <label>Предпочитаемое время
++                <input type="datetime-local" name="datetime" required />
++              </label>
++              <button class="btn primary" type="submit">Отправить заявку</button>
++              <p id="booking-status" class="message" aria-live="polite"></p>
++            </form>
++          </article>
+         </div>
++      </div>
+     </section>
+ 
++    <section id="payments" class="section alt">
++      <div class="container">
++        <h2>Оплата</h2>
++        <p class="section-intro">Понятные тарифы и прозрачная история платежей.</p>
++        <div class="grid three">
++          <article class="panel">
++            <h3>Разовый урок</h3>
++            <p class="price">2 000 ₽</p>
++            <ul>
++              <li>60 минут</li>
++              <li>Домашнее задание</li>
++              <li>Мини-отчёт о прогрессе</li>
++            </ul>
++          </article>
++          <article class="panel">
++            <h3>Пакет 8 уроков</h3>
++            <p class="price">14 400 ₽</p>
++            <ul>
++              <li>Экономия 10%</li>
++              <li>Приоритет в расписании</li>
++              <li>Проверка письменных работ</li>
++            </ul>
++          </article>
++          <article class="panel">
++            <h3>Интенсив</h3>
++            <p class="price">24 000 ₽</p>
++            <ul>
++              <li>12 занятий / месяц</li>
++              <li>Разговорный клуб</li>
++              <li>Индивидуальные материалы</li>
++            </ul>
++          </article>
+         </div>
++        <div class="payment-box">
++          <h3>Оплатить онлайн</h3>
++          <p>Поддерживаются банковские карты, СБП и перевод по реквизитам.</p>
++          <button id="pay-btn" class="btn primary">Перейти к оплате</button>
++          <p id="pay-status" class="message" aria-live="polite"></p>
++        </div>
++      </div>
+     </section>
+ 
+
++    <section id="plans" class="section">
++      <div class="container">
++        <h2>Подготовка планов уроков</h2>
++        <p class="section-intro">Гибкий конструктор занятий помогает быстро собрать структуру урока под цель ученика. Теперь внутри раздела есть и ИИ-помощник.</p>
++        <div class="grid two">
++          <article class="panel">
++            <h3>Конструктор плана</h3>
++            <form id="plan-form" class="stack">
++              <label>Тема урока
++                <input type="text" name="topic" placeholder="Present Perfect" required>
++              </label>
++              <label>Цель
++                <input type="text" name="goal" placeholder="Научиться описывать опыт" required>
++              </label>
++              <label>Фокус
++                <select name="focus" required>
++                  <option value="">Выберите фокус</option>
++                  <option>Grammar</option>
++                  <option>Speaking</option>
++                  <option>Listening</option>
++                  <option>Exam prep</option>
++                </select>
++              </label>
++              <button class="btn primary" type="submit">Сформировать план</button>
++            </form>
++          </article>
++          <article class="panel">
++            <h3>Сгенерированный план</h3>
++            <div id="plan-result" class="result muted">Заполните форму, и здесь появится структура урока.</div>
++          </article>
+         </div>
++        <article class="panel ai-panel">
++          <h3>ИИ-помощник по плану урока</h3>
++          <p class="muted">Можно использовать сразу в офлайн-режиме (без ключа) или подключить OpenAI-совместимый API для полноценной генерации.</p>
++          <form id="ai-plan-form" class="stack">
++            <div class="grid two">
++              <label>Ученик / класс
++                <input type="text" name="student" placeholder="Мария, 9 класс" required>
++              </label>
++              <label>Уровень
++                <select name="level" required>
++                  <option value="">Выберите уровень</option>
++                  <option>A1-A2</option>
++                  <option>B1-B2</option>
++                  <option>C1+</option>
++                </select>
++              </label>
++            </div>
++            <label>Цель урока
++              <input type="text" name="objective" placeholder="Подготовка к speaking task + повторение Present Perfect" required>
++            </label>
++            <label>Интересы ученика
++              <input type="text" name="interests" placeholder="музыка, блогинг, путешествия">
++            </label>
++            <details>
++              <summary>Настройки API (необязательно)</summary>
++              <div class="api-settings">
++                <label>API Key
++                  <input type="password" id="ai-api-key" placeholder="sk-...">
++                </label>
++                <label>Endpoint
++                  <input type="url" id="ai-endpoint" value="https://api.openai.com/v1/chat/completions">
++                </label>
++                <label>Модель
++                  <input type="text" id="ai-model" value="gpt-4o-mini">
++                </label>
++              </div>
++            </details>
++            <button class="btn primary" id="ai-generate-btn" type="submit">Сгенерировать ИИ-план</button>
++            <p id="ai-plan-status" class="message muted" aria-live="polite"></p>
++          </form>
++          <div id="ai-plan-result" class="result muted">Здесь появится ИИ-план урока: этапы, упражнения, домашнее задание и критерии оценки.</div>
++        </article>
++      </div>
+     </section>
+ 
+
++    <section id="student" class="section alt">
++      <div class="container">
++        <h2>Личный кабинет ученика</h2>
++        <p class="section-intro">Вход для ученика, доступ к прогрессу, материалам и заданиям.</p>
++        <div class="grid two">
++          <article class="panel">
++            <h3>Вход ученика</h3>
++            <form id="login-form" class="stack">
++              <label>Email
++                <input type="email" name="email" placeholder="student@mail.com" required>
++              </label>
++              <label>Пароль
++                <input type="password" name="password" placeholder="••••••••" required>
++              </label>
++              <button class="btn primary" type="submit">Войти</button>
++              <p id="login-status" class="message" aria-live="polite"></p>
++            </form>
++          </article>
++          <article class="panel" id="dashboard">
++            <h3>Панель ученика</h3>
++            <ul class="dashboard-list">
++              <li><strong>Следующий урок:</strong> Пт, 16:30</li>
++              <li><strong>Текущий уровень:</strong> B1</li>
++              <li><strong>Выполнено ДЗ:</strong> 12 из 15</li>
++              <li><strong>Баланс пакета:</strong> 3 урока</li>
++            </ul>
++          </article>
+         </div>
++      </div>
+     </section>
+ 
+
++    <section id="tasks" class="section">
++      <div class="container">
++        <h2>Задания: онлайн и для офлайн-урока</h2>
++        <div class="grid two">
++          <article class="panel">
++            <h3>Онлайн-выполнение</h3>
++            <form id="task-form" class="stack">
++              <label>Задание: переведите фразу
++                <textarea name="answer" rows="4" placeholder="I have been learning English for two years." required></textarea>
++              </label>
++              <button class="btn primary" type="submit">Отправить на проверку</button>
++              <p id="task-status" class="message" aria-live="polite"></p>
++            </form>
++          </article>
++
++          <article class="panel">
++            <h3>Генератор офлайн-заданий</h3>
++            <form id="offline-form" class="stack">
++              <label>Тема
++                <input type="text" name="offlineTopic" placeholder="Travel vocabulary" required>
++              </label>
++              <label>Уровень
++                <select name="offlineLevel" required>
++                  <option value="">Выберите уровень</option>
++                  <option>A1-A2</option>
++                  <option>B1-B2</option>
++                  <option>C1+</option>
++                </select>
++              </label>
++              <button class="btn primary" type="submit">Сгенерировать материалы</button>
++            </form>
++            <div id="offline-result" class="result muted">Здесь появится шаблон задания для печати и офлайн-занятия.</div>
++          </article>
+         </div>
++      </div>
+     </section>
++  </main>
+ 
+
++    document.getElementById('pay-btn').addEventListener('click', () => {
++      setMessage('pay-status', 'Демо-режим: переход в платежный модуль временно недоступен. Интеграцию можно подключить через YooKassa/Stripe.');
++    });
+ 
+
++    document.getElementById('plan-form').addEventListener('submit', (e) => {
++      e.preventDefault();
++      const data = new FormData(e.target);
++      const topic = data.get('topic');
++      const goal = data.get('goal');
++      const focus = data.get('focus');
++      document.getElementById('plan-result').classList.remove('muted');
++      document.getElementById('plan-result').innerHTML = `
++        <strong>Тема:</strong> ${topic}<br>
++        <strong>Цель:</strong> ${goal}<br>
++        <strong>Фокус:</strong> ${focus}<br><br>
++        1) Warm-up (10 мин): вопрос-ледокол по теме.<br>
++        2) Input (15 мин): разбор ключевых конструкций.<br>
++        3) Practice (20 мин): контролируемые упражнения.<br>
++        4) Production (10 мин): мини-диалог/монолог.<br>
++        5) Homework: карточки + 5 предложений на закрепление.
++      `;
++    });
++
++    document.getElementById('login-form').addEventListener('submit', (e) => {
++      e.preventDefault();
++      setMessage('login-status', 'Вход выполнен успешно. Добро пожаловать в личный кабинет!');
++      document.getElementById('dashboard').classList.add('highlight');
++    });
+ 
+
++    document.getElementById('task-form').addEventListener('submit', (e) => {
++      e.preventDefault();
++      setMessage('task-status', 'Ответ отправлен. Проверка и комментарии преподавателя будут доступны в кабинете.');
++      e.target.reset();
++    });
++
++    document.getElementById('offline-form').addEventListener('submit', (e) => {
++      e.preventDefault();
++      const data = new FormData(e.target);
++      const topic = data.get('offlineTopic');
++      const level = data.get('offlineLevel');
++      const result = document.getElementById('offline-result');
++      result.classList.remove('muted');
++      result.innerHTML = `
++        <strong>Пакет офлайн-материалов:</strong><br>
++        Тема: ${topic}<br>
++        Уровень: ${level}<br><br>
++        • Vocabulary list (15 слов)<br>
++        • Pair-work карточки (8 шт.)<br>
++        • Grammar drill (10 вопросов)<br>
++        • Speaking prompts (6 ситуаций)<br>
++        • Мини-тест в конце урока
++      `;
++    });
++
++    const aiEndpointInput = document.getElementById('ai-endpoint');
++    const aiModelInput = document.getElementById('ai-model');
++    const aiApiKeyInput = document.getElementById('ai-api-key');
++
++    aiEndpointInput.value = localStorage.getItem('ai_endpoint') || aiEndpointInput.value;
++    aiModelInput.value = localStorage.getItem('ai_model') || aiModelInput.value;
++    aiApiKeyInput.value = localStorage.getItem('ai_api_key') || '';
++
++    [aiEndpointInput, aiModelInput, aiApiKeyInput].forEach((input) => {
++      input.addEventListener('change', () => {
++        localStorage.setItem('ai_endpoint', aiEndpointInput.value.trim());
++        localStorage.setItem('ai_model', aiModelInput.value.trim());
++        localStorage.setItem('ai_api_key', aiApiKeyInput.value.trim());
++      });
++    });
++
++    const buildFallbackPlan = ({ student, level, objective, interests }) => {
++      return `
++<strong>Персональный план (оффлайн-ИИ режим)</strong><br>
++Ученик: ${student}<br>
++Уровень: ${level}<br>
++Цель: ${objective}<br>
++Интересы: ${interests || 'не указаны'}<br><br>
++1) Warm-up (7 мин): quick talk на тему интересов ученика.<br>
++2) Language focus (15 мин): мини-презентация нужной грамматики/лексики.<br>
++3) Controlled practice (15 мин): 8-10 упражнений с подсказками.<br>
++4) Speaking task (15 мин): ролевая ситуация под цель урока.<br>
++5) Error review (5 мин): разбор 3-4 типичных ошибок.<br>
++6) Homework (10-15 мин): карточки + голосовое сообщение по теме.<br><br>
++<strong>Критерии оценки:</strong> accuracy, fluency, vocabulary range, confidence.
++      `;
++    };
++
++    document.getElementById('ai-plan-form').addEventListener('submit', async (e) => {
++      e.preventDefault();
++      const status = document.getElementById('ai-plan-status');
++      const result = document.getElementById('ai-plan-result');
++      const button = document.getElementById('ai-generate-btn');
++      const data = Object.fromEntries(new FormData(e.target).entries());
++      const apiKey = aiApiKeyInput.value.trim();
++      const endpoint = aiEndpointInput.value.trim();
++      const model = aiModelInput.value.trim();
++
++      button.disabled = true;
++      status.textContent = 'Генерирую план...';
++
++      if (!apiKey) {
++        result.classList.remove('muted');
++        result.innerHTML = buildFallbackPlan(data);
++        status.textContent = 'Готово: сработал офлайн-режим (без API ключа).';
++        button.disabled = false;
++        return;
++      }
++
++      try {
++        const prompt = `Ты методист по английскому языку. Составь практичный план урока на 60 минут.\nУченик: ${data.student}\nУровень: ${data.level}\nЦель: ${data.objective}\nИнтересы: ${data.interests || 'не указаны'}\nФормат ответа: этапы урока с таймингом, 3 упражнения, домашнее задание, критерии оценки.`;
++        const response = await fetch(endpoint, {
++          method: 'POST',
++          headers: {
++            'Content-Type': 'application/json',
++            'Authorization': `Bearer ${apiKey}`
++          },
++          body: JSON.stringify({
++            model,
++            messages: [
++              { role: 'system', content: 'Ты опытный репетитор английского и методист.' },
++              { role: 'user', content: prompt }
++            ],
++            temperature: 0.7
++          })
+         });
+
+
+\ No newline at end of file
++
++        if (!response.ok) {
++          throw new Error(`Ошибка API: ${response.status}`);
++        }
++
++        const payload = await response.json();
++        const aiText = payload?.choices?.[0]?.message?.content?.trim();
++        if (!aiText) {
++          throw new Error('Пустой ответ от ИИ');
++        }
++
++        result.classList.remove('muted');
++        result.innerHTML = aiText.replace(/\n/g, '<br>');
++        status.textContent = 'Готово: ИИ-план успешно сгенерирован.';
++      } catch (error) {
++        result.classList.remove('muted');
++        result.innerHTML = buildFallbackPlan(data);
++        status.textContent = `Не удалось получить ответ от API (${error.message}). Показан офлайн-план.`;
++      } finally {
++        button.disabled = false;
++      }
++    });
++  </script>
++</body>
++</html>
+ 
+EOF
+)
